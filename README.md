@@ -5,6 +5,7 @@ Releases of this repo are consumed by `mcp-d`, so we can publish versions on dem
 including versions that break the downstream image on purpose.
 
 - Serves MCP over streamable HTTP at `/mcp`, on `$PORT` (default `8000`)
+- Listens on `$HOST` (default `127.0.0.1`); set `HOST=0.0.0.0` to accept outside connections, e.g. in a container
 - One tool: `ping`, which answers `pong`
 
 ```sh

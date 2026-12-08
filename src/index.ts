@@ -5,11 +5,12 @@ import { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
 import { StreamableHTTPServerTransport } from "@modelcontextprotocol/sdk/server/streamableHttp.js";
 
 const PORT = Number(process.env.PORT ?? 8000);
-const HOST = "0.0.0.0";
+// Safer default: listen only on localhost. Set HOST=0.0.0.0 to accept outside connections.
+const HOST = process.env.HOST ?? "127.0.0.1";
 
 // A new MCP server per request keeps the server stateless (no sessions to track).
 function buildServer(): McpServer {
-  const server = new McpServer({ name: "fake-vendor-mcp", version: "2.0.0" });
+  const server = new McpServer({ name: "fake-vendor-mcp", version: "3.0.0" });
   server.registerTool(
     "ping",
     { description: "Health check tool: always answers pong." },

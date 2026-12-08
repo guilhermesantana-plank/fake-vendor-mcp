@@ -1,6 +1,6 @@
 {
   "name": "fake-vendor-mcp",
-  "version": "2.0.0",
+  "version": "3.0.0",
   "description": "A tiny MCP server used as a fake upstream vendor for the release tracking POC.",
   "type": "module",
   "private": true,
