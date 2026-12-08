@@ -9,6 +9,6 @@ including versions that break the downstream image on purpose.
 
 ```sh
 npm ci
-npm run build
+npm run compile
 npm start
 ```

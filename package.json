@@ -1,11 +1,11 @@
 {
   "name": "fake-vendor-mcp",
-  "version": "1.0.0",
+  "version": "2.0.0",
   "description": "A tiny MCP server used as a fake upstream vendor for the release tracking POC.",
   "type": "module",
   "private": true,
   "scripts": {
-    "build": "tsc",
+    "compile": "tsc",
     "start": "node dist/index.js"
   },
   "license": "MIT",
