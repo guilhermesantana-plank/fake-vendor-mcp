@@ -11,19 +11,19 @@ const HOST = process.env.HOST ?? "127.0.0.1";
 
 // CLI flags. parseArgs is strict: an unknown flag stops the server with an error.
 const { values: flags } = parseArgs({
-  options: { "read-only": { type: "boolean", default: false } },
+  options: { readonly: { type: "boolean", default: false } },
 });
-const READ_ONLY = flags["read-only"] === true;
+const READ_ONLY = flags.readonly === true;
 
 // A new MCP server per request keeps the server stateless (no sessions to track).
 function buildServer(): McpServer {
-  const server = new McpServer({ name: "fake-vendor-mcp", version: "3.1.0" });
+  const server = new McpServer({ name: "fake-vendor-mcp", version: "4.0.0" });
   server.registerTool(
     "ping",
     { description: "Health check tool: always answers pong." },
     async () => ({ content: [{ type: "text", text: "pong" }] }),
   );
-  // Write tool: hidden when the server runs with --read-only.
+  // Write tool: hidden when the server runs with --readonly.
   if (!READ_ONLY) {
     server.registerTool(
       "delete_note",
